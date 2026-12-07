@@ -47,21 +47,54 @@ int main()
 
 void getInputs(double& roomCount, double& totalSqFt, double& paintCost, double& weightedPriceSum, double& averagePaintPrice, double& totalGallons)
 {
+	do
+	{
+		cout << "Enter number of rooms of at least 1: " << endl;
 
-	cout << "Enter number of rooms" << endl;
-	cin >> roomCount;
+		while (!(cin >> roomCount))
+		{
+			cout << "Invalid input. Please enter a number of 1 or greater: " << endl;
+			cin.clear();
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');
+		}
+	} while (roomCount < 1);
 
 
 	for (int i = 1; i<= roomCount; i++)
 	{
-		cout << "For Room # " << i << " enter the wall area and paint price" << endl;
 		double wallAreaEntry = 0;
-		cin >> wallAreaEntry;
+
+		do
+		{
+			cout << "For Room # " << i << " enter the wall area of 0 or greater: " << endl;
+			
+			while (!(cin >> wallAreaEntry))
+			{
+				cout << "Invalid input. Please enter a number of 0 or greater: " << endl;
+				cin.clear();
+				cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			}
+
+		} while (wallAreaEntry < 0);
+		
 		totalSqFt += wallAreaEntry;
 
 
 		double paintPriceEntry = 0;
-		cin >> paintPriceEntry;
+
+		do
+		{
+			cout << "For Room # " << i << " enter the paint price of $10 per gallon or greater: " << endl;
+			
+			while (!(cin >> paintPriceEntry))
+			{
+				cout << "Invalid input. Please enter a number of $10 or greater: " << endl;
+				cin.clear();
+				cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			}
+
+		} while (paintPriceEntry < 10);
+
 		weightedPriceSum += (wallAreaEntry * paintPriceEntry);
 
 	}

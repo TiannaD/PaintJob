@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="PaintJob.vcxproj" />
+  <Project Path="PaintJob.vcxproj" Id="8b829f79-9991-4ec0-9579-d1b12420a698" />
 </Solution>
