@@ -144,4 +144,4 @@ void displayResults(double totalGallons, double laborHours, double paintCost, do
 	cout << fixed << setprecision(2) << "Paint cost: " << paintCost << endl << "Labor cost: " << laborCost << endl;
 	cout << fixed << setprecision(2) << "Total cost: " << totalCost << endl;
 
-}
+}b
