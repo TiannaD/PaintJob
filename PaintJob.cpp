@@ -88,7 +88,7 @@ void getInputs(double& roomCount, double& totalSqFt, double& paintCost, double& 
 			
 			while (!(cin >> paintPriceEntry))
 			{
-				cout << "Invalid input. Please enter a number of $10 or greater: " << endl;
+				cout << "Invalid input. Please enter a number of $1 or greater: " << endl;
 				cin.clear();
 				cin.ignore(numeric_limits<streamsize>::max(), '\n');
 			}
@@ -99,7 +99,14 @@ void getInputs(double& roomCount, double& totalSqFt, double& paintCost, double& 
 
 	}
 
-	averagePaintPrice = weightedPriceSum / totalSqFt;
+	if (totalSqFt == 0)
+	{
+		averagePaintPrice = 0;
+	}
+	else {
+		averagePaintPrice = weightedPriceSum / totalSqFt;
+	}
+
 
 }
 
